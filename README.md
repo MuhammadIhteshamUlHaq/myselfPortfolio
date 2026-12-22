@@ -6,7 +6,8 @@ authentication, messages and uploads live in Supabase.
 ## What's inside
 
 **Public site** (`/`): hero, about and journey, projects with their own pages (`/projects/:slug`),
-skills, experience and education, certifications, "currently exploring", and a contact form.
+skills, experience and education, a certifications gallery (search, category filters, detail
+modal with image/PDF preview), "currently exploring", and a contact form.
 
 **Dashboard** (`/admin`):
 

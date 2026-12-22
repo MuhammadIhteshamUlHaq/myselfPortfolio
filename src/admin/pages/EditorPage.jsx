@@ -20,8 +20,12 @@ const stable = (value) =>
     v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v,
   );
 
-async function nextSortOrder(table) {
+async function nextSortOrder(table, resource) {
   const rows = await listRecords(table);
+  if (resource?.newFirst) {
+    // Newest-first collections (certificates) put brand new items on top.
+    return rows.length ? Math.min(...rows.map((row) => row.sort_order ?? 0)) - 1 : 0;
+  }
   return rows.reduce((max, row) => Math.max(max, row.sort_order ?? 0), 0) + 1;
 }
 
@@ -168,7 +172,7 @@ export default function EditorPage({ resource, resourceKey, id, singleton = fals
       } else {
         const created = await insertRecord(table, {
           ...payload,
-          sort_order: await nextSortOrder(table),
+          sort_order: await nextSortOrder(table, resource),
           status: publish ? 'published' : 'draft',
         });
         recordId = created.id;

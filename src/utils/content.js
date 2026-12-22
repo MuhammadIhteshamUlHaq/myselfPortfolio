@@ -53,7 +53,15 @@ export function normalizeContent(raw = {}) {
         achievements: list(item.achievements),
       })),
     education: list(raw.education).slice().sort(byOrder),
-    certifications: list(raw.certifications).slice().sort(byOrder),
+    certifications: list(raw.certifications)
+      .slice()
+      .sort(byOrder)
+      .map((cert) => ({
+        ...cert,
+        description: cert.description || '',
+        category: cert.category || '',
+        tags: list(cert.tags),
+      })),
     skills,
     skillGroups,
   };
