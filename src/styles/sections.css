@@ -1093,6 +1093,11 @@ img.skill-icon {
   .copy-btn {
     margin: -8px 0 0 20px;
   }
+
+  /* Decorative, and there's no room for it beside long links. */
+  .contact-arrow {
+    display: none;
+  }
 }
 
 @media (min-width: 940px) {
