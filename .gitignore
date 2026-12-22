@@ -1,0 +1,11 @@
+node_modules
+dist
+
+# Local environment (keys stay out of Git)
+.env
+.env.*
+!.env.example
+
+.vercel
+*.log
+.DS_Store
