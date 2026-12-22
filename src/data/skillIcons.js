@@ -1,0 +1,75 @@
+/**
+ * Icon registry for skills. The admin picks a key (or uploads a custom icon);
+ * brand marks come from simple-icons, generic ones from lucide.
+ */
+import {
+  siAndroidstudio, siCplusplus, siCss, siDart, siDocker, siExpress, siFigma, siFirebase, siFlutter,
+  siGit, siGithub, siHtml5, siJavascript, siKotlin, siLinux, siMongodb, siMysql, siNodedotjs,
+  siOpenjdk, siPhp, siPostgresql, siPostman, siPython, siReact, siSqlite, siSupabase, siSwift,
+  siTailwindcss, siTypescript, siVercel, siVite, siNextdotjs, siFastapi, siDjango, siGraphql,
+  siBootstrap, siMediapipe, siRedis, siNpm, siGnubash,
+} from 'simple-icons';
+import {
+  Braces, Brain, Cloud, CodeXml, Database, Globe, Network, Server, ShieldCheck, Smartphone,
+  SquareTerminal, Workflow, Wrench, Sparkles,
+} from 'lucide-react';
+
+const brand = (icon, label = icon.title) => ({ kind: 'brand', label, path: icon.path, hex: icon.hex });
+const generic = (Icon, label) => ({ kind: 'generic', label, Icon });
+
+export const SKILL_ICONS = {
+  dart: brand(siDart),
+  javascript: brand(siJavascript),
+  typescript: brand(siTypescript),
+  python: brand(siPython),
+  java: brand(siOpenjdk, 'Java'),
+  cplusplus: brand(siCplusplus),
+  kotlin: brand(siKotlin),
+  swift: brand(siSwift),
+  php: brand(siPhp),
+  html: brand(siHtml5),
+  css: brand(siCss),
+  react: brand(siReact),
+  nextjs: brand(siNextdotjs),
+  vite: brand(siVite),
+  tailwind: brand(siTailwindcss),
+  bootstrap: brand(siBootstrap),
+  flutter: brand(siFlutter),
+  nodejs: brand(siNodedotjs),
+  express: brand(siExpress),
+  django: brand(siDjango),
+  fastapi: brand(siFastapi),
+  graphql: brand(siGraphql),
+  postgresql: brand(siPostgresql),
+  supabase: brand(siSupabase),
+  mysql: brand(siMysql),
+  sqlite: brand(siSqlite),
+  mongodb: brand(siMongodb),
+  redis: brand(siRedis),
+  firebase: brand(siFirebase),
+  git: brand(siGit),
+  github: brand(siGithub),
+  postman: brand(siPostman),
+  androidstudio: brand(siAndroidstudio),
+  docker: brand(siDocker),
+  linux: brand(siLinux),
+  bash: brand(siGnubash, 'Bash'),
+  npm: brand(siNpm),
+  figma: brand(siFigma),
+  vercel: brand(siVercel),
+  mediapipe: brand(siMediapipe),
+  vscode: generic(CodeXml, 'VS Code'),
+  api: generic(Braces, 'API'),
+  code: generic(SquareTerminal, 'Code'),
+  database: generic(Database, 'Database'),
+  network: generic(Network, 'Networking'),
+  shield: generic(ShieldCheck, 'Security'),
+  workflow: generic(Workflow, 'Automation'),
+  server: generic(Server, 'Server'),
+  cloud: generic(Cloud, 'Cloud'),
+  mobile: generic(Smartphone, 'Mobile'),
+  web: generic(Globe, 'Web'),
+  ai: generic(Brain, 'AI'),
+  tools: generic(Wrench, 'Tools'),
+  other: generic(Sparkles, 'Other'),
+};
