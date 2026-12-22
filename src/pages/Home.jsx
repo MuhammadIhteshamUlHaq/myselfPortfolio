@@ -5,6 +5,7 @@ import Projects from '../sections/Projects';
 import Skills from '../sections/Skills';
 import Experience from '../sections/Experience';
 import Exploring from '../sections/Exploring';
+import Certifications from '../sections/Certifications';
 import Contact from '../sections/Contact';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
@@ -21,6 +22,7 @@ export default function Home() {
       <Skills />
       <Experience />
       <Exploring />
+      <Certifications />
       <Contact />
     </>
   );

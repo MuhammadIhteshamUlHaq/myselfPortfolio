@@ -1,9 +1,8 @@
-import { Award, ExternalLink, FileText } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import SectionHeading from '../components/SectionHeading';
 import Reveal from '../components/Reveal';
 import { EmptyState } from '../components/StateViews';
-import { formatPeriod, formatPoint, initials } from '../utils/format';
+import { formatPeriod, initials } from '../utils/format';
 
 function OrgLogo({ src, name }) {
   return src ? (
@@ -60,7 +59,7 @@ function TimelineItem({ period, title, organization, logo, badges, summary, bull
 
 export default function Experience() {
   const { content } = useContent();
-  const { experience, education, certifications, settings } = content;
+  const { experience, education, settings } = content;
   const heading = settings.sections.experience ?? {};
 
   return (
@@ -121,42 +120,6 @@ export default function Experience() {
                 </ol>
               </div>
             )}
-          </div>
-        )}
-
-        {certifications.length > 0 && (
-          <div className="certifications" id="certifications">
-            <h3 className="column-title">
-              <Award size={16} aria-hidden="true" />
-              Certifications
-            </h3>
-            <ul className="cert-list">
-              {certifications.map((cert, i) => (
-                <Reveal as="li" key={cert.id} className="cert" delay={(i % 2) * 0.06}>
-                  <div>
-                    <h4>{cert.title}</h4>
-                    <p className="timeline-org">
-                      {[cert.issuer, cert.issue_date && formatPoint(cert.issue_date)].filter(Boolean).join(' · ')}
-                    </p>
-                    {cert.credential_id && <p className="cert-id">ID: {cert.credential_id}</p>}
-                  </div>
-                  <div className="cert-links">
-                    {cert.credential_url && (
-                      <a className="btn btn-ghost btn-sm" href={cert.credential_url} target="_blank" rel="noopener noreferrer">
-                        Verify <ExternalLink size={14} aria-hidden="true" />
-                        <span className="sr-only"> {cert.title}</span>
-                      </a>
-                    )}
-                    {cert.file_url && (
-                      <a className="btn btn-ghost btn-sm" href={cert.file_url} target="_blank" rel="noopener noreferrer">
-                        Certificate <FileText size={14} aria-hidden="true" />
-                        <span className="sr-only"> for {cert.title}</span>
-                      </a>
-                    )}
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
           </div>
         )}
       </div>

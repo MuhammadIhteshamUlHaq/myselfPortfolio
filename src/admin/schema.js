@@ -2,6 +2,8 @@
  * Declarative description of every editable content type. The list, editor,
  * validation and preview screens are all generated from this file.
  */
+import { formatPoint } from '../utils/format';
+
 const image = (name, label, folder, extra = {}) => ({ name, label, type: 'image', folder, span: 2, ...extra });
 const url = (name, label, extra = {}) => ({ name, label, type: 'url', ...extra });
 
@@ -157,21 +159,63 @@ export const COLLECTIONS = {
     title: 'Certifications',
     singular: 'certification',
     nameOf: (r) => r.title,
-    subtitleOf: (r) => r.issuer,
-    imageOf: (r) => (r.file_url && !/\.pdf($|\?)/i.test(r.file_url) ? r.file_url : null),
-    previewPath: () => '/preview#experience',
-    defaults: { title: '', issuer: '', issue_date: null, expiry_date: null, credential_id: '', credential_url: '', file_url: '' },
+    subtitleOf: (r) => [r.issuer, formatPoint(r.issue_date)].filter(Boolean).join(' · '),
+    imageOf: (r) => {
+      const file = r.image_url || r.file_url || '';
+      return file && !/\.pdf($|[?#])/i.test(file) ? file : null;
+    },
+    previewPath: () => '/preview#certifications',
+    // New certificates are inserted above the current list (newest first).
+    newFirst: true,
+    defaults: {
+      title: '', issuer: '', description: '', category: '', issue_date: null, expiry_date: null,
+      credential_id: '', credential_url: '', image_url: '', pdf_url: '', tags: [], is_featured: false,
+    },
     groups: [
       {
         title: 'Certificate',
         fields: [
           { name: 'title', label: 'Title', type: 'text', required: true, max: 160, span: 2 },
-          { name: 'issuer', label: 'Issuer', type: 'text' },
-          { name: 'credential_id', label: 'Credential ID', type: 'text' },
+          { name: 'issuer', label: 'Issuing organization', type: 'text', required: true, max: 160 },
+          {
+            name: 'category', label: 'Category', type: 'text', placeholder: 'e.g. Cloud', max: 60,
+            suggestions: ['Cloud', 'Mobile', 'Web Development', 'Data', 'Security', 'DevOps', 'Professional', 'Course', 'Academic'],
+          },
           { name: 'issue_date', label: 'Issue date', type: 'date' },
-          { name: 'expiry_date', label: 'Expiry date (optional)', type: 'date' },
-          url('credential_url', 'Verification URL', { span: 2 }),
-          { name: 'file_url', label: 'Certificate image or PDF', type: 'file', accept: 'image/*,application/pdf', folder: 'certificates', span: 2 },
+          {
+            name: 'expiry_date', label: 'Expiry date (optional)', type: 'date',
+            after: 'issue_date', afterLabel: 'issue date', hint: 'Leave empty for lifetime credentials.',
+          },
+          { name: 'credential_id', label: 'Credential ID', type: 'text', placeholder: 'e.g. ABC-123-XYZ' },
+          url('credential_url', 'Credential verification URL', { span: 2 }),
+        ],
+      },
+      {
+        title: 'Description',
+        fields: [
+          {
+            name: 'description', label: 'Description', type: 'textarea', rows: 4, span: 2, max: 4000,
+            hint: 'Shown in the certificate detail view.',
+          },
+        ],
+      },
+      {
+        title: 'Media',
+        description: 'The thumbnail shown on the card, plus the full certificate file that “View Certificate” opens.',
+        fields: [
+          image('image_url', 'Certificate image / thumbnail', 'certificates', { hint: 'About 16:10, e.g. 1600 × 1000.' }),
+          {
+            name: 'pdf_url', label: 'Certificate file (PDF or image)', type: 'file',
+            accept: 'image/*,application/pdf', folder: 'certificates', span: 2,
+            hint: 'Optional — the full-size certificate visitors can open or download.',
+          },
+        ],
+      },
+      {
+        title: 'Tags & visibility',
+        fields: [
+          { name: 'tags', label: 'Technology / category tags', type: 'tags', span: 2 },
+          { name: 'is_featured', label: 'Featured', type: 'toggle', hint: 'Highlight this certificate in the gallery' },
         ],
       },
     ],
@@ -347,6 +391,7 @@ export const SECTION_KEYS = [
   ['skills', 'Skills'],
   ['experience', 'Experience & education'],
   ['exploring', 'Currently exploring'],
+  ['certifications', 'Certifications'],
   ['contact', 'Contact (label only)'],
 ];
 
@@ -400,6 +445,8 @@ export function validate(resource, values) {
       errors[field.name] = 'Enter a valid email address.';
     } else if (field.type === 'color' && value && !/^#[0-9a-f]{6}$/i.test(value)) {
       errors[field.name] = 'Use a colour like #6e8bff.';
+    } else if (field.after && value && values[field.after] && value < values[field.after]) {
+      errors[field.name] = `Choose a date on or after the ${field.afterLabel || 'earlier date'}.`;
     } else if (field.type === 'objects') {
       const urlFields = field.fields.filter((f) => f.type === 'url');
       const bad = (value ?? []).some((item) => urlFields.some((f) => item[f.name] && !isUrl(item[f.name])));
